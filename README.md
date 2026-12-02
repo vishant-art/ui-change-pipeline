@@ -12,6 +12,25 @@ git clone https://github.com/vishant-art/ui-change-pipeline ~/.claude/skills/ui-
 
 Start a new Claude Code session and the skill loads. To use it in one project only, clone it into that project's `.claude/skills/` folder.
 
+## Needs
+
+- `jq` for the checklist hook (`brew install jq` on macOS, `sudo apt install jq` on Debian or Ubuntu). Without it the hook prints nothing.
+- `sh` and `git` for the commit gate. Works on macOS and Linux; on Windows use Git Bash or WSL.
+- A design gate command for your repo that exits 0 when the checks pass. You write this; the skill does not ship one.
+- Optional design skills it names (`dataviz`, `ux-motion`, `impeccable`, `web-design-guidelines`) or your own equivalents.
+
+## First run
+
+Test the hook with a fake edit before you add it to any settings file:
+
+```bash
+cd ~/.claude/skills/ui-change-pipeline
+echo '{"tool_input":{"file_path":"src/app.css"}}' | sh scripts/ui-checklist-hook.sh
+echo '{"tool_input":{"file_path":"server/api.py"}}' | sh scripts/ui-checklist-hook.sh
+```
+
+The first prints a JSON block with the 8-step UI checklist. The second prints nothing, because a `.py` file is not a UI file. Then in Claude Code, ask "redesign this page using the UI change pipeline" and it starts with the UX plan, not code.
+
 ## Inside
 
 - `SKILL.md`: the method and the rules, with the reason for each.

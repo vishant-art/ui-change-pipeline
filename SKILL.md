@@ -13,13 +13,13 @@ Most bad UI that agents ship is not caused by missing skills. The skills were in
 - Adding a chart, table or number to an existing screen.
 - Before committing UI files.
 
-Not for back-end work, copy-only edits (use the `plain-english-copy-gate` skill), or throwaway prototypes nobody else will see.
+Not for back-end work, copy-only edits (use the [`plain-english-copy-gate`](https://github.com/vishant-art/plain-english-copy-gate) skill), or throwaway prototypes nobody else will see.
 
 ## Inputs you need
 
 - The screen or feature to change, and screenshots of the screens next to it.
 - Which design skills you have installed. This pipeline names common public ones: `dataviz`, `stageshow`, `ux-motion`, `emil-design-eng`, `impeccable`, `web-design-guidelines`, `design-review`. Use your own equivalents if you have different ones.
-- A design gate command for your repo: a script that exits 0 when the checks pass (unit tests, lint of changed lines, a slop score against a saved baseline). The `ai-design-tells-gate` skill has a scoring method you can build it from.
+- A design gate command for your repo: a script that exits 0 when the checks pass (unit tests, lint of changed lines, a slop score against a saved baseline). The [`ai-design-tells-gate`](https://github.com/vishant-art/ai-design-tells-gate) skill has a scoring method you can build it from.
 - A real browser that can take screenshots at desktop and phone widths (Playwright, Puppeteer or the gstack browse tool).
 
 ## The order
@@ -58,7 +58,7 @@ Load `ux-motion` and the `emil-*` skills if you have them. Defaults that hold up
 
 ### 4. De-slop
 
-Check the screen against an AI-design-tells list (see the `ai-design-tells-gate` skill): tiny all-caps eyebrows, an arrow on every button, one italic word in the headline, everything in a card, pulsing dots, gradient text. Run `impeccable` if installed (read its craft rules before the edit, run its detector after). Then run your design gate command and note the score.
+Check the screen against an AI-design-tells list (see the [`ai-design-tells-gate`](https://github.com/vishant-art/ai-design-tells-gate) skill): tiny all-caps eyebrows, an arrow on every button, one italic word in the headline, everything in a card, pulsing dots, gradient text. Run `impeccable` if installed (read its craft rules before the edit, run its detector after). Then run your design gate command and note the score.
 
 ### 5. Guideline review
 
@@ -113,10 +113,13 @@ Needs `jq`. Use the `update-config` skill if you want help editing settings.
 `scripts/pre-commit-design-gate.sh` blocks a commit when staged files match the UI pattern and the gate command fails.
 
 ```bash
+ls .git/hooks/pre-commit 2>/dev/null && echo "you already have a pre-commit hook: merge by hand"
 cp scripts/pre-commit-design-gate.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 export DESIGN_GATE_CMD="node tests/design-gate.mjs"      # your gate
 export DESIGN_GATE_PATTERN='^src/(ui|pages)/.*\.(css|tsx)$'
 ```
+
+The `export` lines last only for that terminal. To make them stick, edit the two defaults near the top of the copied hook instead.
 
 `SKIP_DESIGN_GATE=1 git commit ...` skips it once. Say why in the commit message.
 
